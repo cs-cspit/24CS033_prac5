@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Events & Students</title>
+<style>
+body {
+  font-family: Arial;
+  margin: 20px;
+  background-color: #9abed6;
+}
+h2 {
+  color: #0d8bdf;
+}
+.list {
+  border: 1px solid #672525;
+  padding: 10px;
+  width: 300px;
+}
+.item {
+  padding: 5px;
+  border-bottom: 1px solid #3406ed;
+}
+.pagination {
+  margin-top: 10px;
+}
+button {
+  padding: 5px 10px;
+  margin: 2px;
+}
+footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+}
+</style>
+</head>
+<body>
+
+<h2>Events</h2>
+<div class="list" id="events"></div>
+<div class="pagination" id="eventsPagination"></div>
+<br>
+
+<h2>Students</h2>
+<div class="list" id="students"></div>
+<div class="pagination" id="studentsPagination"></div>
+
+<script>
+const eventsData = [
+  { name: "Tech Fest", date: "10-07-2025" },
+  { name: "Sppoural", date: "17-01-2025" },
+  { name: "DJ Night", date: "20-02-2025" },
+  { name: "Science Fair", date: "03-03-2025" },
+  { name: "Hackathon", date: "15-04-2025" },
+  { name: "Cultural Fest", date: "25-05-2025" }
+];
+
+const studentsData = [
+  { name: "Prince", branch: "CSE", year: "2025" },
+  { name: "Srujal", branch: "CE", year: "2024" },
+  { name: "Manav", branch: "ME", year: "2023" },
+  { name: "Mantra", branch: "ECE", year: "2022" },
+  { name: "Kashyap", branch: "IT", year: "2021" },
+  { name: "Varshil", branch: "BCA", year: "2020" }
+];
+
+const perPage = 2;
+
+function paginate(array, page, perPage) {
+  return array.slice((page - 1) * perPage, page * perPage);
+}
+
+function renderList(data, elementId, page, perPage, type) {
+  const list = document.getElementById(elementId);
+  list.innerHTML = "";
+  paginate(data, page, perPage).forEach(item => {
+    if (type === "event") {
+      list.innerHTML += `<div class="item">${item.name} - ${item.date}</div>`;
+    } else {
+      list.innerHTML += `<div class="item">${item.name} (${item.branch})</div>`;
+    }
+  });
+}
+
+function renderPagination(data, paginationId, type, pageObj) {
+  const totalPages = Math.ceil(data.length / perPage);
+  const pagination = document.getElementById(paginationId);
+  pagination.innerHTML = `
+    <button id="${type}Prev">Prev</button>
+    <button id="${type}Next">Next</button>
+  `;
+
+  document.getElementById(`${type}Prev`).onclick = function() {
+    pageObj.page = pageObj.page - 1 < 1 ? totalPages : pageObj.page - 1;
+    renderList(data, type === 'events' ? 'events' : 'students', pageObj.page, perPage, type === 'events' ? 'event' : 'student');
+  };
+
+  document.getElementById(`${type}Next`).onclick = function() {
+    pageObj.page = pageObj.page + 1 > totalPages ? 1 : pageObj.page + 1;
+    renderList(data, type === 'events' ? 'events' : 'students', pageObj.page, perPage, type === 'events' ? 'event' : 'student');
+  };
+}
+
+const eventsPageObj = { page: 1 };
+const studentsPageObj = { page: 1 };
+
+renderList(eventsData, "events", eventsPageObj.page, perPage, "event");
+renderPagination(eventsData, "eventsPagination", "events", eventsPageObj);
+
+renderList(studentsData, "students", studentsPageObj.page, perPage, "student");
+renderPagination(studentsData, "studentsPagination", "students", studentsPageObj);
+</script>
+<br><br> <picture>
+  <source media="(border-bottom)" srcset="">
+  <img src="" alt="">
+</picture>
+<footer>
+  &copy; 2024 Events & Students List
+</footer>
+
+</body>
+</html>
